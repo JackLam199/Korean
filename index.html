@@ -19,7 +19,7 @@
       padding: 20px;
     }
     .container {
-      max-width: 800px;
+      max-width: 820px;
       width: 100%;
       background: #fffcf8;
       border-radius: 40px;
@@ -79,12 +79,8 @@
       background: #f9f3ec;
       transition: background 0.15s;
     }
-    .dropdown-summary::-webkit-details-marker {
-      display: none;
-    }
-    .dropdown-summary:hover {
-      background: #f3ebe2;
-    }
+    .dropdown-summary::-webkit-details-marker { display: none; }
+    .dropdown-summary:hover { background: #f3ebe2; }
     .summary-left {
       display: flex;
       align-items: center;
@@ -177,9 +173,9 @@
       box-shadow: 0 4px 8px rgba(107, 90, 75, 0.2);
     }
 
-    /* 單字列表 (在下拉內容裡) */
+    /* 單字列表 */
     .word-list {
-      max-height: 240px;
+      max-height: 280px;
       overflow-y: auto;
       background: white;
       border-radius: 24px;
@@ -189,30 +185,41 @@
       scrollbar-width: thin;
       scrollbar-color: #d0bdae #f3ece6;
     }
-    .word-list::-webkit-scrollbar {
-      width: 8px;
-    }
-    .word-list::-webkit-scrollbar-track {
-      background: #f3ece6;
-      border-radius: 12px;
-    }
-    .word-list::-webkit-scrollbar-thumb {
-      background: #d0bdae;
-      border-radius: 12px;
-    }
+    .word-list::-webkit-scrollbar { width: 8px; }
+    .word-list::-webkit-scrollbar-track { background: #f3ece6; border-radius: 12px; }
+    .word-list::-webkit-scrollbar-thumb { background: #d0bdae; border-radius: 12px; }
     .word-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 20px;
+      padding: 10px 16px 10px 12px;
       border-bottom: 1px solid #f3e9e0;
       transition: background 0.1s;
+      gap: 8px;
     }
-    .word-item:last-child {
-      border-bottom: none;
+    .word-item:last-child { border-bottom: none; }
+    .word-item:hover { background: #fef8f2; }
+    .word-item-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
     }
-    .word-item:hover {
-      background: #fef8f2;
+    .word-checkbox {
+      width: 18px;
+      height: 18px;
+      accent-color: #6b5a4b;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: 0 4px 0 0;
+    }
+    .word-texts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      min-width: 0;
     }
     .korean-word {
       font-weight: 600;
@@ -224,7 +231,6 @@
       color: #8d7a6b;
       font-size: 0.95rem;
       word-break: break-word;
-      margin-left: 10px;
     }
     .draw-count-tag {
       font-size: 0.7rem;
@@ -232,22 +238,27 @@
       background: #f3ece6;
       padding: 2px 8px;
       border-radius: 20px;
-      margin-left: 6px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .draw-count-tag.maxed {
       background: #fde2d4;
       color: #b35e3a;
     }
+    .word-item-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
     .btn-delete {
       background: transparent;
       color: #c2aa98;
-      padding: 6px 12px;
+      padding: 6px 10px;
       font-size: 0.85rem;
       border-radius: 40px;
       border: 1px solid transparent;
       transition: all 0.15s;
-      flex-shrink: 0;
     }
     .btn-delete:hover {
       background: #ffede3;
@@ -330,8 +341,9 @@
     }
     .action-row {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       margin-top: 18px;
+      flex-wrap: wrap;
     }
     .btn-answer {
       background: #e5d5c6;
@@ -339,7 +351,7 @@
       padding: 16px 22px;
       font-size: 1.1rem;
       font-weight: 500;
-      flex: 2;
+      flex: 2 1 150px;
       border-radius: 80px;
       border: 1px solid #e0cdbb;
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
@@ -348,15 +360,35 @@
       background: #dac4b0;
       box-shadow: 0 8px 14px rgba(150, 120, 100, 0.15);
     }
-    .btn-answer:active {
-      transform: scale(0.98);
+    .btn-answer:active { transform: scale(0.98); }
+    .btn-skip {
+      background: #f0e2d6;
+      color: #6b5a4b;
+      padding: 16px 22px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      flex: 1 1 100px;
+      border-radius: 80px;
+      border: 1px solid #e0cdbb;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+    }
+    .btn-skip:hover {
+      background: #e8d5c5;
+      box-shadow: 0 8px 14px rgba(150, 120, 100, 0.15);
+    }
+    .btn-skip:active { transform: scale(0.98); }
+    .btn-skip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
     }
     .btn-reset {
       background: #f3e9e0;
       color: #8a7768;
       padding: 16px 18px;
       font-size: 1rem;
-      flex: 1;
+      flex: 1 1 100px;
       border-radius: 80px;
       border: 1px solid #e2d0c0;
     }
@@ -388,6 +420,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .progress-bar-bg {
       background: #ecdccc;
@@ -404,6 +437,29 @@
       width: 0%;
       transition: width 0.3s;
     }
+    /* 抽取歷史小標籤 */
+    .history-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      min-height: 26px;
+    }
+    .history-tag {
+      font-size: 0.72rem;
+      background: #f3ece6;
+      color: #9b877a;
+      padding: 3px 10px;
+      border-radius: 30px;
+      border: 1px solid #e8d8ca;
+    }
+    .history-tag.current {
+      background: #dcc2ae;
+      color: #3a2e25;
+      border-color: #c7a68b;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -412,10 +468,10 @@
     <span>📖</span> 韓文單字抽背
   </h1>
   <div class="subhead">
-    ✏️ 每個單字最多抽 3 次 · 全部抽完自動重置 · 點擊「查看答案」顯示中文
+    ✏️ 勾選要抽的單字 · 每個最多抽 3 次 · 抽過的單字至少隔 3 次再出現 · 可按「跳過」不計次數
   </div>
 
-  <!-- 下拉式字庫 (details/summary) -->
+  <!-- 下拉式字庫 -->
   <details class="library-dropdown" id="libraryDropdown">
     <summary class="dropdown-summary">
       <div class="summary-left">
@@ -448,29 +504,34 @@
       <span class="progress-bar-bg"><span class="progress-bar-fill" id="progressFill"></span></span>
       <span id="progressText">0 / 0</span>
     </div>
+    <div class="history-row" id="historyRow"></div>
   </div>
 
   <!-- 按鈕區 -->
   <button class="btn btn-draw" id="drawBtn">🎲 隨機抽籤 · 抽一個單字</button>
   <div class="action-row">
     <button class="btn btn-answer" id="showAnswerBtn">🔍 查看答案</button>
-    <button class="btn btn-reset" id="resetBtn">🔄 重置抽籤</button>
+    <button class="btn btn-skip" id="skipBtn" disabled>⏭ 跳過（不計次數）</button>
+    <button class="btn btn-reset" id="resetBtn">🔄 重置抽籤記錄</button>
   </div>
   <div class="note">
-    💡 每個單字最多出現 3 次，全部單字都抽滿 3 次後會自動重置。單字庫會保存在這台裝置的瀏覽器中。
+    💡 抽到單字後可按「跳過」不計入抽取次數。每個單字最多出現 3 次，全部勾選的單字都抽滿 3 次後會自動重置。抽過的單字至少隔 3 次其他抽取才會再次出現。
   </div>
 </div>
 
 <script>
   (function() {
     // ----- 常數 -----
-    const STORAGE_KEY = 'koreanVocabPairs_v3';  // 改版本號以套用新的初始詞庫
+    const STORAGE_KEY = 'koreanVocabPairs_v4';  // 新版本，避免舊資料格式衝突
     const MAX_DRAW_PER_WORD = 3;
+    const MIN_GAP = 3;  // 同一單字抽中後，至少隔 3 次其他抽取才能再抽中
 
     // ----- 資料儲存 -----
-    // 每個項目格式: { korean: '사랑', meaning: '愛', drawCount: 0 }
+    // 每個項目: { korean, meaning, drawCount, enabled }
     let wordPairs = [];
-    let currentPair = null;
+    let currentPair = null;      // 目前抽到的單字物件
+    let currentDrawnCounted = false; // 目前這次抽取是否已計入 drawCount
+    let recentHistory = [];      // 最近抽取的單字 key 陣列（不含跳過的？包含所有抽出的，用於間隔判斷）
 
     // DOM 元素
     const koreanInput = document.getElementById('koreanInput');
@@ -482,11 +543,18 @@
     const meaningDisplay = document.getElementById('meaningDisplay');
     const drawBtn = document.getElementById('drawBtn');
     const showAnswerBtn = document.getElementById('showAnswerBtn');
+    const skipBtn = document.getElementById('skipBtn');
     const resetBtn = document.getElementById('resetBtn');
     const libraryDropdown = document.getElementById('libraryDropdown');
     const saveHint = document.getElementById('saveHint');
     const progressFill = document.getElementById('progressFill');
     const progressText = document.getElementById('progressText');
+    const historyRow = document.getElementById('historyRow');
+
+    // ----- 單字唯一 key（用於歷史比對）-----
+    function pairKey(pair) {
+      return pair.korean + '||' + pair.meaning;
+    }
 
     // ----- 儲存到 localStorage -----
     function saveToStorage() {
@@ -519,7 +587,8 @@
               .map(item => ({
                 korean: item.korean,
                 meaning: item.meaning,
-                drawCount: typeof item.drawCount === 'number' ? item.drawCount : 0
+                drawCount: typeof item.drawCount === 'number' ? item.drawCount : 0,
+                enabled: item.enabled !== false   // 預設 true，只有明確 false 才停用
               }));
             return true;
           }
@@ -530,27 +599,57 @@
       return false;
     }
 
-    // ----- 計算可抽取的單字 -----
+    // ----- 可抽取的單字（勾選 + 未滿 3 次）-----
     function getDrawableWords() {
-      return wordPairs.filter(p => p.drawCount < MAX_DRAW_PER_WORD);
+      return wordPairs.filter(p => p.enabled && p.drawCount < MAX_DRAW_PER_WORD);
+    }
+
+    // ----- 判斷某單字是否因間隔限制而不可抽 -----
+    function isBlockedByGap(pair) {
+      const key = pairKey(pair);
+      // 在最近 MIN_GAP 次抽取中，是否出現過這個單字？
+      const recentSlice = recentHistory.slice(-MIN_GAP);
+      return recentSlice.includes(key);
     }
 
     // ----- 更新進度條 -----
     function updateProgress() {
-      const total = wordPairs.length;
-      const done = wordPairs.filter(p => p.drawCount >= MAX_DRAW_PER_WORD).length;
+      const enabledWords = wordPairs.filter(p => p.enabled);
+      const total = enabledWords.length;
+      const done = enabledWords.filter(p => p.drawCount >= MAX_DRAW_PER_WORD).length;
       const percent = total === 0 ? 0 : (done / total) * 100;
       progressFill.style.width = percent + '%';
       progressText.textContent = `${done} / ${total}`;
     }
 
-    // ----- 更新UI列表及計數 -----
+    // ----- 更新抽取歷史列 -----
+    function renderHistory() {
+      const maxShow = 8;
+      const shown = recentHistory.slice(-maxShow);
+      if (shown.length === 0) {
+        historyRow.innerHTML = '';
+        return;
+      }
+      // 把 key 映射回單字
+      let html = '<span style="font-size:0.72rem;color:#b8a99c;">最近抽取：</span>';
+      shown.forEach((key, idx) => {
+        const found = wordPairs.find(p => pairKey(p) === key);
+        const label = found ? found.korean : '?';
+        const isLast = idx === shown.length - 1;
+        html += `<span class="history-tag ${isLast ? 'current' : ''}">${escapeHtml(label)}</span>`;
+      });
+      historyRow.innerHTML = html;
+    }
+
+    // ----- 更新UI列表 -----
     function renderWordList() {
-      wordCountBadge.textContent = `${wordPairs.length} 個單字`;
+      const enabledCount = wordPairs.filter(p => p.enabled).length;
+      wordCountBadge.textContent = `${wordPairs.length} 個單字（${enabledCount} 個已勾選）`;
 
       if (wordPairs.length === 0) {
         wordListContainer.innerHTML = '<div class="empty-message">還沒有單字，請先新增一組韓文和中文吧</div>';
         updateProgress();
+        renderHistory();
         return;
       }
 
@@ -559,19 +658,40 @@
         const isMaxed = pair.drawCount >= MAX_DRAW_PER_WORD;
         const tagClass = isMaxed ? 'draw-count-tag maxed' : 'draw-count-tag';
         const tagText = isMaxed ? '已抽滿 3 次' : `已抽 ${pair.drawCount} / 3 次`;
+        const checked = pair.enabled ? 'checked' : '';
         html += `
           <div class="word-item">
-            <div>
-              <span class="korean-word">${escapeHtml(pair.korean)}</span>
-              <span class="meaning">— ${escapeHtml(pair.meaning)}</span>
-              <span class="${tagClass}">${tagText}</span>
+            <div class="word-item-left">
+              <input type="checkbox" class="word-checkbox" data-index="${index}" ${checked} title="勾選才會加入抽籤">
+              <div class="word-texts">
+                <span class="korean-word">${escapeHtml(pair.korean)}</span>
+                <span class="meaning">— ${escapeHtml(pair.meaning)}</span>
+                <span class="${tagClass}">${tagText}</span>
+              </div>
             </div>
-            <button class="btn btn-delete" data-index="${index}" title="刪除這組單字">✕ 刪除</button>
+            <div class="word-item-right">
+              <button class="btn btn-delete" data-index="${index}" title="刪除這組單字">✕ 刪除</button>
+            </div>
           </div>
         `;
       });
       wordListContainer.innerHTML = html;
 
+      // 綁定 checkbox
+      document.querySelectorAll('.word-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const idx = Number(cb.dataset.index);
+          if (wordPairs[idx]) {
+            wordPairs[idx].enabled = cb.checked;
+            // 若停用後目前抽到的就是該單字，不影響顯示，但下次抽籤不會選它
+            updateProgress();
+            wordCountBadge.textContent = `${wordPairs.length} 個單字（${wordPairs.filter(p => p.enabled).length} 個已勾選）`;
+            saveToStorage();
+          }
+        });
+      });
+
+      // 綁定刪除
       document.querySelectorAll('.btn-delete').forEach(btn => {
         btn.addEventListener('click', () => {
           deleteWordAtIndex(Number(btn.dataset.index));
@@ -579,6 +699,7 @@
       });
 
       updateProgress();
+      renderHistory();
     }
 
     function escapeHtml(text) {
@@ -593,23 +714,24 @@
       if (index < 0 || index >= wordPairs.length) return;
       
       const deletedPair = wordPairs[index];
-      if (currentPair === deletedPair) {
+      const key = pairKey(deletedPair);
+
+      // 如果刪除的是當前抽到的單字，重置顯示
+      if (currentPair && pairKey(currentPair) === key) {
         currentPair = null;
+        currentDrawnCounted = false;
         koreanDisplay.textContent = '✨ 韓文 ✨';
         meaningDisplay.textContent = '中文意思';
         meaningDisplay.classList.add('hidden-meaning');
+        skipBtn.disabled = true;
       }
       
       wordPairs.splice(index, 1);
+      // 從歷史中移除該單字（可選，保留也無妨，但避免干擾間隔判斷，還是移除好）
+      recentHistory = recentHistory.filter(k => k !== key);
+
       renderWordList();
       saveToStorage();
-
-      if (wordPairs.length === 0) {
-        currentPair = null;
-        koreanDisplay.textContent = '✨ 韓文 ✨';
-        meaningDisplay.textContent = '中文意思';
-        meaningDisplay.classList.add('hidden-meaning');
-      }
     }
 
     // ----- 新增單字 -----
@@ -622,7 +744,7 @@
         return;
       }
 
-      wordPairs.push({ korean, meaning, drawCount: 0 });
+      wordPairs.push({ korean, meaning, drawCount: 0, enabled: true });
       renderWordList();
       saveToStorage();
 
@@ -631,16 +753,19 @@
       koreanInput.focus();
     }
 
-    // ----- 重置所有抽取次數 -----
+    // ----- 重置所有抽取次數（不刪除單字）-----
     function resetDrawCounts(silent) {
       wordPairs.forEach(p => { p.drawCount = 0; });
+      recentHistory = [];
       renderWordList();
       saveToStorage();
       if (!silent) {
         currentPair = null;
+        currentDrawnCounted = false;
         koreanDisplay.textContent = '✨ 韓文 ✨';
         meaningDisplay.textContent = '中文意思';
         meaningDisplay.classList.add('hidden-meaning');
+        skipBtn.disabled = true;
       }
     }
 
@@ -652,29 +777,86 @@
         return;
       }
 
-      let drawable = getDrawableWords();
-
-      // 全部抽滿 → 自動重置
-      if (drawable.length === 0) {
-        resetDrawCounts(true);
-        drawable = getDrawableWords();
+      const enabledWords = wordPairs.filter(p => p.enabled);
+      if (enabledWords.length === 0) {
+        alert('沒有勾選任何單字！請在字庫中勾選要抽的單字。');
+        libraryDropdown.open = true;
+        return;
       }
 
-      const randomIndex = Math.floor(Math.random() * drawable.length);
-      const picked = drawable[randomIndex];
+      // 1. 先找可抽的（勾選 + 未滿3次）
+      let drawable = getDrawableWords();
 
-      picked.drawCount += 1;
+      // 2. 如果可抽的為空 → 表示所有勾選單字都抽滿3次 → 自動重置所有勾選單字的 drawCount
+      if (drawable.length === 0) {
+        enabledWords.forEach(p => { p.drawCount = 0; });
+        // 重置時也清空歷史（避免間隔限制導致無法抽）
+        recentHistory = [];
+        drawable = getDrawableWords();
+        // 若重置後還是空（不太可能，除非 enabledWords 為空，前面已擋）
+      }
+
+      // 3. 排除被間隔限制擋住的單字
+      let candidatePool = drawable.filter(p => !isBlockedByGap(p));
+
+      // 4. 如果候選池為空（所有可抽單字都在間隔限制內）→ 放寬間隔限制，從 drawable 中選
+      //    （這種情況發生在字庫太小、勾選單字太少時，為避免卡死，直接忽略間隔限制）
+      if (candidatePool.length === 0) {
+        candidatePool = drawable;
+      }
+
+      // 5. 隨機選一個
+      const randomIndex = Math.floor(Math.random() * candidatePool.length);
+      const picked = candidatePool[randomIndex];
+
+      // 6. 先記錄這次抽到（尚未計入 drawCount，等使用者決定是否跳過）
       currentPair = picked;
+      currentDrawnCounted = false;
 
+      // 7. 顯示
       koreanDisplay.textContent = picked.korean;
       meaningDisplay.textContent = picked.meaning;
       meaningDisplay.classList.add('hidden-meaning');
 
+      // 8. 先把這次抽到的單字加入歷史（無論最後是否跳過，都算一次「出現」）
+      //    但注意：跳過時「不計算次數」是指 drawCount 不加，但間隔限制仍應算一次出現嗎？
+      //    題目說「跳過不計算次數」——這裡的「次數」指 drawCount（最多3次）。
+      //    間隔限制是「同一字詞被抽取後必須隔三次」，跳過也算被抽取（出現）了一次，
+      //    所以仍應加入歷史，避免立刻又抽到同一個字。
+      recentHistory.push(pairKey(picked));
+      // 只保留最近 50 筆，避免無限增長
+      if (recentHistory.length > 50) {
+        recentHistory = recentHistory.slice(-50);
+      }
+
+      // 9. 啟用跳過按鈕
+      skipBtn.disabled = false;
+
+      // 10. 更新歷史顯示
+      renderHistory();
+      // 注意：這裡先不 renderWordList（因為 drawCount 還沒加），等使用者按「查看答案」或「跳過」或下一次抽籤時再處理？
+      // 但為了讓進度條即時反映「已抽滿」狀態，drawCount 尚未增加，所以不影響進度。
+      // 我們可以在「查看答案」時才計入 drawCount？但題目說「抽出後按跳過不計算次數」，
+      // 意味著預設抽到就應該計算次數，除非按跳過。
+      // 所以我們在抽到的當下就應該計入 drawCount，按跳過時再減回來。
+      // 這樣邏輯更簡單：抽到 → drawCount +1；按跳過 → drawCount -1。
+      // 但這樣會有一個小問題：如果使用者抽到後直接關閉頁面，該次已計入，合理。
+      // 採用此方案。
+
+      // 重新實作：抽到時先加 drawCount，按跳過時減回。
+      // 因為前面已經 push 歷史，現在把 drawCount 加上去。
+      // 但要注意：如果 drawCount 已達 MAX，就不該被抽到（已在 drawable 過濾），所以加完不會超過 MAX。
+      picked.drawCount += 1;
+      currentDrawnCounted = true;
+
+      // 更新列表與進度
       renderWordList();
       saveToStorage();
+
+      // 歷史已更新，但 renderWordList 會重新 renderHistory，OK
     }
 
-    // ----- 顯示答案 -----
+    // ----- 查看答案 -----
     function showAnswer() {
       if (!currentPair) {
         alert('請先抽籤！');
@@ -683,15 +865,62 @@
       koreanDisplay.textContent = currentPair.korean;
       meaningDisplay.textContent = currentPair.meaning;
       meaningDisplay.classList.remove('hidden-meaning');
+      // 查看答案後，跳過按鈕仍可作用（如果使用者想跳過已查看的，仍可跳過）
     }
 
-    // ----- 重置抽籤記錄（按鈕） -----
+    // ----- 跳過（不計次數）-----
+    function skipCurrent() {
+      if (!currentPair) {
+        alert('請先抽籤！');
+        return;
+      }
+      if (!currentDrawnCounted) {
+        // 理論上不會發生，但保護
+        skipBtn.disabled = true;
+        return;
+      }
+
+      // 把剛剛加上的 drawCount 減回去
+      if (currentPair.drawCount > 0) {
+        currentPair.drawCount -= 1;
+      }
+      currentDrawnCounted = false;
+
+      // 注意：歷史記錄中已經把這次抽到的單字 push 進去了。
+      // 跳過是否要從歷史移除？「跳過不計算次數」— 如果從歷史移除，等於沒出現過，可能讓使用者立刻又抽到同一個。
+      // 但題目說「跳過不計算次數」，直覺是這次不算抽過，所以歷史也應該移除，讓它可以立刻再被抽。
+      // 但這樣可能造成使用者一直跳過一直抽到同一個。不過這是使用者選擇。
+      // 我選擇：跳過時把該次從歷史移除（因為它不算一次「抽取」）。
+      // 這樣符合「跳過不計算次數」的語意。
+      // 但需注意：如果歷史中原本就有其他相同 key（例如之前抽過但已隔很遠），只移除最後一個。
+      const key = pairKey(currentPair);
+      // 從歷史末尾找到該 key 並移除最後一個出現
+      for (let i = recentHistory.length - 1; i >= 0; i--) {
+        if (recentHistory[i] === key) {
+          recentHistory.splice(i, 1);
+          break;
+        }
+      }
+
+      // 重置顯示區
+      currentPair = null;
+      currentDrawnCounted = false;
+      koreanDisplay.textContent = '✨ 韓文 ✨';
+      meaningDisplay.textContent = '中文意思';
+      meaningDisplay.classList.add('hidden-meaning');
+      skipBtn.disabled = true;
+
+      renderWordList();
+      saveToStorage();
+    }
+
+    // ----- 重置抽籤記錄按鈕 -----
     function handleResetButton() {
       if (wordPairs.length === 0) {
         alert('字庫是空的，沒有記錄可以重置。');
         return;
       }
-      if (confirm('確定要將所有單字的抽取次數歸零嗎？（單字本身不會被刪除）')) {
+      if (confirm('確定要將所有單字的抽取次數歸零，並清空抽取歷史嗎？（單字本身不會被刪除，勾選狀態保留）')) {
         resetDrawCounts(false);
       }
     }
@@ -701,24 +930,23 @@
       const hasSavedData = loadFromStorage();
 
       if (!hasSavedData) {
-        // 自訂初始詞庫
         wordPairs = [
-          { korean: '과자', meaning: '零食', drawCount: 0 },
-          { korean: '공잭', meaning: '本子', drawCount: 0 },
-          { korean: '과일', meaning: '水果', drawCount: 0 },
-          { korean: '걱정', meaning: '擔心', drawCount: 0 },
-          { korean: '건너편', meaning: '對面', drawCount: 0 },
-          { korean: '가방', meaning: '包', drawCount: 0 },
-          { korean: '가운데', meaning: '中間', drawCount: 0 },
-          { korean: '운', meaning: '門', drawCount: 0 },
-          { korean: '구경', meaning: '觀賞/遊覽', drawCount: 0 },
-          { korean: '근저', meaning: '附近', drawCount: 0 },
-          { korean: '구두', meaning: '皮鞋', drawCount: 0 },
-          { korean: '관심', meaning: '關心', drawCount: 0 },
-          { korean: '기억', meaning: '記憶', drawCount: 0 },
-          { korean: '기회', meaning: '機會', drawCount: 0 },
-          { korean: '경험', meaning: '經驗', drawCount: 0 },
-          { korean: '꽃', meaning: '花', drawCount: 0 }
+          { korean: '과자', meaning: '零食', drawCount: 0, enabled: true },
+          { korean: '공잭', meaning: '本子', drawCount: 0, enabled: true },
+          { korean: '과일', meaning: '水果', drawCount: 0, enabled: true },
+          { korean: '걱정', meaning: '擔心', drawCount: 0, enabled: true },
+          { korean: '건너편', meaning: '對面', drawCount: 0, enabled: true },
+          { korean: '가방', meaning: '包', drawCount: 0, enabled: true },
+          { korean: '가운데', meaning: '中間', drawCount: 0, enabled: true },
+          { korean: '운', meaning: '門', drawCount: 0, enabled: true },
+          { korean: '구경', meaning: '觀賞/遊覽', drawCount: 0, enabled: true },
+          { korean: '근저', meaning: '附近', drawCount: 0, enabled: true },
+          { korean: '구두', meaning: '皮鞋', drawCount: 0, enabled: true },
+          { korean: '관심', meaning: '關心', drawCount: 0, enabled: true },
+          { korean: '기억', meaning: '記憶', drawCount: 0, enabled: true },
+          { korean: '기회', meaning: '機會', drawCount: 0, enabled: true },
+          { korean: '경험', meaning: '經驗', drawCount: 0, enabled: true },
+          { korean: '꽃', meaning: '花', drawCount: 0, enabled: true }
         ];
         saveToStorage();
       }
@@ -735,6 +963,7 @@
 
       drawBtn.addEventListener('click', drawRandom);
       showAnswerBtn.addEventListener('click', showAnswer);
+      skipBtn.addEventListener('click', skipCurrent);
       resetBtn.addEventListener('click', handleResetButton);
     }
 
